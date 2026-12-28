@@ -1,0 +1,13 @@
+name: test
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node build.mjs && node --check public/arx.js
+      - name: Every inner link and picture exists
+        run: |
+          cd dist; bad=0
+          for u in $(grep -rhoE '(href|src)="/[^"]*"' --include=*.html . | sed 's/.*"\/\(.*\)"/\1/' | sort -u); do [ -e "./$u" ] || { echo "missing /$u"; bad=1; }; done; exit $bad
