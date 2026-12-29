@@ -1,0 +1,18 @@
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(../fonts/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE80-FEFC}
+html[lang=en] [lang=fa],html[lang=fa] body [lang=en]{display:none}
+:root {
+  --ink:#0a0a0a; --paper:#fafafa; --stone500:#8a8a8a; --line:#2a2a2a; --stone200:#e6e6e6;
+  --unit: .5rem;
+  --ui: Inter,Vazirmatn,system-ui,sans-serif;
+  --mono: ui-monospace,Menlo,monospace;
+}
+.mark {display:inline-flex;align-items:center;gap:calc(1.5 * var(--unit));font:800 1.1rem var(--ui);letter-spacing:.04em}
+.mark img {min-width:24px;padding:4px;box-sizing:content-box}
+.go,.quiet {display:inline-flex;align-items:center;justify-content:center;gap:var(--unit);min-height:44px;padding:var(--unit) calc(2 * var(--unit));font:650 1rem/1.5 var(--ui);text-decoration:none;border:1px solid var(--paper);background:var(--paper);color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.quiet,.go:hover {background:var(--ink);color:var(--paper)}
+.quiet:hover {background:var(--paper);color:var(--ink)}
+.go:focus-visible,.quiet:focus-visible {outline:2px solid var(--paper);outline-offset:4px}
+.arx-window {background:var(--ink);color:var(--paper);font:1rem/1.7 var(--ui);max-width:40rem;margin:auto;padding:clamp(1rem,4vw,3rem);border:1px solid var(--line);display:grid;gap:calc(2 * var(--unit));grid-template-columns:minmax(0,1fr)}
+[data-repo] {display:flex;align-items:start;flex-direction:column;gap:var(--unit);overflow-wrap:anywhere}
+[data-repo] bdi {font: .9rem/1.6 var(--mono);min-width:0}

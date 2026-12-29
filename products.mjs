@@ -1,14 +1,17 @@
-/* The eight towers. Say only what is true today; "state" is shown on the page. */
+/* Product copy in English and Persian. */
+function tool(id,name,repo,line,about) {
+  return {id,name,repo,line,about,facts:[],state:id==="plugins" ? ["Source available","کد در دسترس است"] : ["In work","در حال کار"]};
+}
 export const products = [
   { id: "man", name: "ARX Man", repo: "arx-man", img: ["man.png", 1440, 900], state: ["Early", "ابتدای راه"],
     line: ["The assistant that lives on your own computer.", "دستیاری که روی رایانهٔ خودتان زندگی می‌کند."],
     about: ["It looks at your computer, asks what you need and brings a model that fits. Then it works for you, and asks before it changes anything.", "رایانهٔ شما را نگاه می‌کند، می‌پرسد چه لازم دارید و مدلی می‌آورد که جا بشود. بعد برایتان کار می‌کند و پیش از هر تغییری می‌پرسد."],
     facts: [["Picks the model", "Reads memory, graphics card and disk, then suggests the best one that stays quick.", "انتخاب مدل", "حافظه، کارت گرافیک و دیسک را می‌بیند و بهترین گزینه‌ای را می‌گوید که سریع بماند."], ["Finds any other", "Searches Hugging Face and shows which files fit this computer.", "پیدا کردن بقیه", "در Hugging Face می‌گردد و می‌گوید کدام فایل روی این رایانه جا می‌شود."], ["Never stands still", "When a key runs out or a service fails, the next one answers. The local model is always there.", "همیشه جواب می‌دهد", "وقتی کلیدی تمام شود یا سرویسی قطع شود، بعدی جواب می‌دهد. مدل محلی همیشه هست."], ["Waits for your yes", "Commands, written files and private folders need permission, every time.", "منتظر بلهٔ شماست", "فرمان، نوشتن فایل و پوشه‌های خصوصی هر بار اجازه می‌خواهند."]],
-    start: "curl -fsSL https://raw.githubusercontent.com/maddixmhn/arx-man/main/install.sh | sh\narx-man" },
+  },
   { id: "os", name: "ARX OS", repo: "arx-os", state: ["Early", "ابتدای راه"],
     line: ["A desktop with ARX built in.", "میزکاری که ARX درون آن است."],
-    about: ["A Debian desktop that starts from a USB stick and ships with the ARX tools. Starting it does not change your computer until you choose to install.", "یک میزکار دبیان که از فلش بالا می‌آید و ابزارهای ARX را همراه دارد. تا خودتان نصب را نخواهید، چیزی روی رایانه عوض نمی‌شود."],
-    facts: [["Try before you install", "Runs from the stick. The installer offers disk encryption.", "اول امتحان", "از روی فلش اجرا می‌شود. نصب‌کننده رمزنگاری دیسک را پیشنهاد می‌دهد."], ["Works offline", "One command builds a model that answers without internet.", "بدون اینترنت", "با یک فرمان مدلی می‌سازد که بی‌اینترنت جواب می‌دهد."], ["Tested every time", "Each image is started in a virtual machine before it is kept.", "هر بار آزمایش", "هر نسخه پیش از نگه‌داری در یک ماشین مجازی روشن می‌شود."], ["ARX Man is next", "The next image opens the assistant with the desktop. It is being built and tested now.", "قدم بعدی: ARX Man", "نسخهٔ بعدی دستیار را همراه میزکار باز می‌کند. الان در حال ساخت و آزمایش است."]] },
+    about: ["The Debian live image includes ARX Man and ARX Code. Integration with ARX AI and ARX Agent is in work.", "نسخهٔ زندهٔ دبیان شامل ARX Man و ARX Code است. افزودن ARX AI و ARX Agent در دست انجام است."],
+    facts: [["ARX Man", "Open the assistant from the desktop.", "ARX Man", "دستیار را از میزکار باز کنید."], ["ARX Code", "Run arxcode in a terminal.", "ARX Code", "در ترمینال arxcode را اجرا کنید."]] },
   { id: "code", name: "ARX Code", repo: "arxcode", img: ["code.png", 1440, 900], state: ["Early", "ابتدای راه"],
     line: ["The coding agent you run.", "ایجنت برنامه‌نویسی که خودتان اجرایش می‌کنید."],
     about: ["It works in the terminal on your machine: reads the project, edits it, runs commands and tests, and shows you what changed.", "در ترمینال رایانهٔ خودتان کار می‌کند: پروژه را می‌خواند، تغییر می‌دهد، فرمان و آزمون اجرا می‌کند و نشان می‌دهد چه عوض شد."],
@@ -17,21 +20,15 @@ export const products = [
     line: ["Your agents, one workspace.", "همهٔ ایجنت‌ها در یک فضای کار."],
     about: ["One window for the agents on your computer. Threads, changes, terminals and approvals stay together, in the browser or as a desktop app.", "یک پنجره برای ایجنت‌های رایانهٔ شما. گفت‌وگو، تغییرها، ترمینال و اجازه‌ها کنار هم می‌مانند، در مرورگر یا به شکل برنامه."],
     facts: [["Side by side", "Run several agents and compare what they did.", "کنار هم", "چند ایجنت را اجرا کنید و نتیجه‌ها را مقایسه کنید."], ["ARX screens inside", "Agents can open the anatomy, map and graph screens.", "صفحه‌های ARX", "ایجنت‌ها می‌توانند آناتومی، نقشه و گراف را باز کنند."], ["No usage reports", "Analytics are off and there is no key for them.", "بدون گزارش", "آمارگیری خاموش است و کلیدی هم برای آن نیست."]] },
-  { id: "agent", name: "ARX Agent", img: ["agent.webp", 1440, 900], site: "https://arx-agent.vercel.app", state: ["Preview, private code", "پیش‌نمایش، کد خصوصی"],
-    line: ["Agents that run the room.", "ایجنت‌هایی که اتاق را اداره می‌کنند."],
+  { id: "agent", name: "ARX Agent", img: ["agent.webp", 1440, 900], state: ["Preview, private code", "پیش‌نمایش، کد خصوصی"],
+    line: ["Control a shared board with a camera.", "تختهٔ مشترک را با دوربین کنترل کنید."],
     about: ["A camera-first workspace. Point and pinch in the air to move things, look at live data on the globe, and let the agent work the same board.", "فضای کاری که با دوربین شروع می‌شود. با اشارهٔ دست چیزها را جابه‌جا کنید، دادهٔ زنده را روی کره ببینید و همان تخته را به ایجنت بسپارید."],
     facts: [["Hands and eyes", "Control by hand, by gaze or by mouse.", "دست و نگاه", "کنترل با دست، نگاه یا ماوس."], ["Live globe", "Flights and layers on one Earth.", "کرهٔ زنده", "پروازها و لایه‌ها روی یک زمین."], ["Phone as remote", "Pair Android with the desktop.", "گوشی، کنترل از راه دور", "اندروید را به رایانه وصل کنید."]] },
-  { id: "panel", name: "ARX Panel", state: ["In design", "در حال طراحی"],
-    line: ["Run your servers from one room.", "سرورها را از یک اتاق اداره کنید."],
-    about: ["A hosting panel you install yourself: sites, databases, mail and containers in one place, for a small shared host or a rack of servers.", "پنل هاستینگی که خودتان نصب می‌کنید: سایت، پایگاه داده، ایمیل و کانتینر در یک جا، برای یک هاست کوچک یا چند سرور."],
-    facts: [["Containers or bare", "Docker, Podman or plain installs.", "کانتینر یا ساده", "داکر، پادمن یا نصب معمولی."], ["One-press apps", "Sites and shops ready to use.", "نصب با یک دکمه", "سایت و فروشگاه آمادهٔ استفاده."], ["Shared plugins", "The same plugins work in DarkWhisper.", "افزونهٔ مشترک", "همان افزونه‌ها در DarkWhisper هم کار می‌کنند."]] },
-  { id: "model", name: "ARX Model", state: ["Trial", "آزمایشی"],
-    line: ["A model that answers without internet.", "مدلی که بدون اینترنت جواب می‌دهد."],
-    about: ["Small enough for an ordinary computer, checked in English, Persian and Finglish, and able to use tools. Bigger rounds follow when the tests earn them.", "آن‌قدر کوچک که روی رایانهٔ معمولی جا شود، با آزمون انگلیسی، فارسی و فینگلیش، و توانایی استفاده از ابزار. نسخه‌های بزرگ‌تر وقتی می‌آیند که آزمون‌ها اجازه بدهند."],
-    facts: [["About 4.6 GB", "One download, then no connection.", "حدود ۴٫۶ گیگابایت", "یک دانلود، بعد بدون اتصال."], ["Three ways to ask", "English, Persian, and Persian in Latin letters.", "سه جور پرسیدن", "انگلیسی، فارسی و فارسی با حروف لاتین."], ["Uses tools", "Every build must call a tool correctly to pass.", "کار با ابزار", "هر نسخه باید یک ابزار را درست صدا بزند تا قبول شود."]] },
-  { id: "script", name: "ARX Script", state: ["An idea on paper", "یک ایده روی کاغذ"],
-    line: ["Say the job once. Any ARX tool can run it.", "کار را یک بار بنویسید. هر ابزار ARX اجرایش می‌کند."],
-    about: ["A small language for jobs: what to do, what may be touched, and what must be true at the end. Nothing is built yet.", "زبانی کوچک برای کارها: چه انجام شود، به چه چیزی دست زده شود و در پایان چه چیزی باید درست باشد. هنوز چیزی ساخته نشده است."],
-    facts: [["Permissions first", "A job names what it may touch.", "اول اجازه‌ها", "هر کار می‌گوید به چه چیزی دست می‌زند."], ["Proof at the end", "It is done when the check passes.", "پایان با اثبات", "وقتی بررسی درست شد، تمام است."]] }
+  tool("arena","ARX Arena",null,["Market research","بررسی بازار"],["A workspace for comparing market charts and testing strategies. OS integration is in work.","محیطی برای مقایسهٔ نمودارهای بازار و آزمودن راهبردها. اتصال به میزکار در دست انجام است."]),
+  tool("vpn","ARX VPN","msx",["Network access through MSX","اتصال به شبکه با MSX"],["MSX is the public client. The network panels are separate. OS integration is in work.","MSX برنامهٔ عمومی اتصال است. پنل‌های مدیریت شبکه جدا هستند. اتصال به میزکار در دست انجام است."]),
+  tool("plugins","ARX Plugins","arx-plugins",["Controls for agent tools","ابزارهای کنترل برای دستیارها"],["Connect a coding agent to screens in a running ARX app.","دستیار برنامه‌نویسی را به صفحه‌های برنامهٔ در حال اجرای ARX وصل کنید."]),
+  tool("panel","ARX Panel",null,["Server management","مدیریت سرورها"],["A proposed panel for sites and databases.","طرح پنلی برای مدیریت سایت‌ها و پایگاه‌های داده."]),
+  tool("model","ARX Model",null,["Offline language model","مدل زبانی آفلاین"],["An experiment in answering questions locally in English and Persian.","آزمایشی برای پاسخ محلی به پرسش‌های فارسی و انگلیسی."]),
+  tool("script","ARX Script",null,["Task descriptions","تعریف کارها"],["A proposal for describing tasks and their permissions.","طرح زبانی برای تعریف کارها و مجوزهایشان."])
 ];
 export const credits = [["ARX Code", "OpenCode", "MIT", "https://github.com/anomalyco/opencode"], ["ARX AI", "T3 Code", "MIT", "https://github.com/pingdotgg/t3code"], ["ARX OS", "Debian and live-build", "DFSG free licences", "https://www.debian.org"], ["ARX Model", "Gemma 4 by Google", "Apache 2.0", "https://ai.google.dev/gemma"], ["Type", "Inter, Vazirmatn", "OFL 1.1", "https://openfontlicense.org"]];

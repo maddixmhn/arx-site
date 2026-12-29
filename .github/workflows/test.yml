@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node build.mjs && node --check public/arx.js
+      - run: node build.mjs && node --check public/arx.js && node --test test.mjs
       - name: Every inner link and picture exists
         run: |
           cd dist; bad=0
