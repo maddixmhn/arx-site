@@ -13,8 +13,8 @@ The OS image builds with Man and Code. AI and Agent run separately. Packaging th
 | ARX Agent / arx-agent | Operators control a shared board by camera | Private runtime shares control components with Screens and AI |
 | ARX Screens / arx-ai-screens | Interface developers maintain the earlier board and globe preview | Private predecessor, compare components, engine and lib against Agent before porting |
 | ARX Arena / arx-arena | Market researchers compare charts and test strategies | Market data, no confirmed OS runtime dependency |
-| ARX VPN / arx-vpn | Network operators maintain the private client and panel collection | ZedSecure app mirror, independent panels and workers |
-| MSX / msx | End users obtain the public network client | Separate release channel, do not assume source parity with the private app |
+| ARX VPN archive / arx-vpn-archive | Nobody; kept as a private record | The first private core, replaced by the public client; never made public |
+| ARX VPN / arx-vpn | End users obtain the public network client | Public since 30 December 2026; the old private core is archived |
 | ARX Hypernova / arx-hypernova | Server operators administer the server side | 3x-ui lineage, GPL-3.0, separate from the Worker |
 | ARX Supernova / arx-supernova | Edge operators manage the Cloudflare Worker | Nova Worker lineage, GPL-2.0, independent of Hypernova |
 | ARX Plugins / arx-plugins | Agent authors connect external tools to running screens | Plugin catalogue and server, overlaps AI's bundled plugin |
@@ -23,7 +23,7 @@ The OS image builds with Man and Code. AI and Agent run separately. Packaging th
 | ARX Model / experiment | Offline users ask questions locally | No verified release or required Man dependency |
 | ARX Script / proposal | Authors describe tasks and permissions | No verified interpreter |
 
-Evidence on 2026-12-29 came from sibling checkouts, the project map, task list and queue. Arena, MSX and both Nova repositories were absent locally. Confirm their remotes, licences and ancestry before changing their status. The two Nova bases above are from the plan. Keep proprietary Nova Server and noncommercial reference code out of imports.
+Evidence on 2026-12-29 came from sibling checkouts, the project map, task list and queue. Arena, the VPN client and both Nova repositories were absent locally. Confirm their remotes, licences and ancestry before changing their status. The two Nova bases above are from the plan. Keep proprietary Nova Server and noncommercial reference code out of imports.
 
 Agent and Screens share an identical components/air-control.tsx blob, also present at arx/components/air-control.tsx in AI. The two plugins/arx-os trees in Plugins and AI differ. Compare server.mjs and skills before picking changes. Make Agent the private screen owner. Only reviewed public exports may enter AI. Keep the public plugin catalogue canonical and test its protocol against both apps. Avoid a fourth copy of the screens.
 

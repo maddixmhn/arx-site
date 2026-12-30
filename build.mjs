@@ -38,7 +38,7 @@ put("", page({id:"home",title:"ARX OS and its tools",text:"Explore the ARX deskt
 const release = p => `<div data-repo="${p.repo}" role="status">${two(["Checking GitHub Releases…","در حال بررسی نسخه‌های گیت‌هاب…"])}</div>`;
 const fragment = name => readFileSync(`public/identity/${name}.html`, "utf8");
 put("about",page({id:"about",host:"arx-family.vercel.app/about",title:"About ARX",text:"The ARX desktop and its tools.",body:fragment("about")}));
-put("updates",page({id:"updates",host:"arx-family.vercel.app/updates",title:"ARX releases",text:"Latest public downloads from GitHub.",body:fragment("updates").replace("{{releases}}",ordered.filter(p=>p.repo).map(p=>`<section><h2 dir="ltr">${p.repo==="msx"?"MSX":p.name}</h2>${release(p)}</section>`).join(""))}));
+put("updates",page({id:"updates",host:"arx-family.vercel.app/updates",title:"ARX releases",text:"Latest public downloads from GitHub.",body:fragment("updates").replace("{{releases}}",ordered.filter(p=>p.repo).map(p=>`<section><h2 dir="ltr">${p.name}</h2>${release(p)}</section>`).join(""))}));
 
 ordered.forEach((p, i) => {
   const next = ordered[(i + 1) % ordered.length], prev = ordered.at(i - 1);
