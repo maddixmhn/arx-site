@@ -27,8 +27,13 @@ const assert = require('node:assert/strict');
         for(const lang of ['en','fa']){
           assert.equal(await page.locator('html').getAttribute('dir'),lang==='fa'?'rtl':'ltr');
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),folder);
-          if(['','updates','os','ai','agent','man','code'].includes(folder))
+          if(['','updates','os','ai','agent','man','code','studio'].includes(folder))
             await page.screenshot({path:`dist/check-${folder||'home'}-${width}-${lang}.png`,fullPage:true});
+          if(folder==='studio'){
+            assert.equal(await page.locator('a[href="https://arx-studio-maddix.vercel.app"]').count(),1);
+            assert.equal(await page.locator('a[href="https://github.com/maddixmhn/arx-studio"]').count(),1);
+            assert.equal(await page.locator('[data-repo],#changed').count(),0);
+          }
           if(folder==='vpn'){
             clicked=false;
             await page.locator('[data-repo] a').click();

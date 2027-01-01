@@ -17,6 +17,7 @@ The OS image builds with Man and Code. AI and Agent run separately. Packaging th
 | ARX VPN / arx-vpn | End users obtain the public network client | Public since 30 December 2026; the old private core is archived |
 | ARX Hypernova / arx-hypernova | Server operators administer the server side | 3x-ui lineage, GPL-3.0, separate from the Worker |
 | ARX Supernova / arx-supernova | Edge operators manage the Cloudflare Worker | Nova Worker lineage, GPL-2.0, independent of Hypernova |
+| ARX Studio / arx-studio | Developers explore 25 distinct bilingual website starter frontends with original SVG visuals and local demos | Separate public static gallery, optional local SQLite catalog, no production commerce backend or required desktop dependency |
 | ARX Plugins / arx-plugins | Agent authors connect external tools to running screens | Plugin catalogue and server, overlaps AI's bundled plugin |
 | ARX site / arx-site | Visitors find products and public downloads | Static Node build, GitHub Releases at runtime, owner of the shared identity |
 | ARX Panel / concept | Hosts manage sites and databases | No verified shipping dependency |
@@ -29,7 +30,7 @@ Agent and Screens share an identical components/air-control.tsx blob, also prese
 
 ## Proposed destinations
 
-Keep OS as the public home for the first-party desktop tools. Import Man and Plugins under tools/ without changing the existing live-build root. Bring Screens into private Agent under legacy/screens. Review unique changes there before moving individual components into the runtime. Keep AI, Code, VPN and both Nova projects separate for upstream updates and licence boundaries. Keep MSX separate for public releases, Arena for its independent app and data lifecycle, and this site for distribution. No new repository is needed.
+Keep OS as the public home for the first-party desktop tools. Import Man and Plugins under tools/ without changing the existing live-build root. Bring Screens into private Agent under legacy/screens. Review unique changes there before moving individual components into the runtime. Keep AI, Code, VPN and both Nova projects separate for upstream updates and licence boundaries. Keep MSX separate for public releases, Arena for its independent app and data lifecycle, Studio for its web starter gallery and source, and this site for distribution. Studio links to its [live gallery](https://arx-studio-maddix.vercel.app) and [public code](https://github.com/maddixmhn/arx-studio), without a release-download channel. No new repository is needed.
 
 ## Rehearsal for the owner
 

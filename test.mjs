@@ -24,13 +24,14 @@ test('release lookup distinguishes no release from outages',async()=>{
 });
 test('family path, release sources and bilingual identity',()=>{
   const html=id=>read('dist/'+id+'/index.html','utf8'), home=html('');
-  assert.deepEqual([...home.matchAll(/data-product="([^"]+)"/g)].map(m=>m[1]),['os','man','ai','code','agent','arena','vpn','plugins','panel','model','script']);
+  assert.deepEqual([...home.matchAll(/data-product="([^"]+)"/g)].map(m=>m[1]),['os','man','ai','code','agent','arena','vpn','studio','plugins','panel','model','script']);
   for(const p of products){
     const body=html(p.id);
     assert.ok(body.includes('lang="fa"') && !body.includes('curl -'));
-    assert.equal(body.includes('data-repo='),!!p.repo);
+    assert.equal(body.includes('data-repo='),!!p.repo && p.releases !== false);
   }
   assert.match(html('vpn'),/data-repo="arx-vpn"/);
+  assert.ok(!html('studio').includes('id="changed"'));
   assert.match(html('about'),/identity\/mark-light.svg/);
   assert.match(html('updates'),/در حال/);
 });
@@ -43,11 +44,25 @@ test('identity files and every public download source reach the build',()=>{
   assert.ok(!updates.includes('{{releases}}'));
 });
 test('all family pages link to the next stop and back in both directions',()=>{
-  const ids=['os','man','ai','code','agent','arena','vpn','plugins','panel','model','script'];
+  const ids=['os','man','ai','code','agent','arena','vpn','studio','plugins','panel','model','script'];
   ids.forEach((id,i)=>{
     const html=read('dist/'+id+'/index.html','utf8');
     assert.ok(html.includes('href="/'+ids.at(i-1)+'" rel="prev"'));
     assert.ok(html.includes('href="/'+ids[(i+1)%ids.length]+'" rel="next"'));
     assert.ok(html.includes('data-count="'+ids.length+'"'));
   });
+});
+
+test('ARX Studio is a live bilingual starter gallery, not a release channel',()=>{
+  const studio = products.find(p => p.id === 'studio');
+  assert.ok(studio?.repo === 'arx-studio' && studio.releases === false);
+  const page = read('dist/studio/index.html','utf8');
+  assert.match(page,/href="https:\/\/arx-studio-maddix\.vercel\.app"/);
+  assert.match(page,/href="https:\/\/github\.com\/maddixmhn\/arx-studio"/);
+  assert.match(page,/25 distinct website frontends/);
+  assert.match(page,/۲۵ فرانت‌اند متفاوت/);
+  assert.match(page,/not a production backend/);
+  assert.doesNotMatch(page,/data-repo=|id="changed"|Checking GitHub Releases/);
+  assert.doesNotMatch(read('dist/updates/index.html','utf8'),/arx-studio|ARX Studio/);
+  assert.match(read('dist/sitemap.xml','utf8'),/<loc>https:\/\/arx-family\.vercel\.app\/studio<\/loc>/);
 });
