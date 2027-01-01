@@ -20,7 +20,7 @@ rmSync("dist", { recursive: true, force: true }); mkdirSync("dist"); cpSync("pub
 const groups = [
   [["Desktop","میزکار"], ["os"]],
   [["On the desktop","روی میزکار"], ["man","ai","code","agent"]],
-  [["Apps and tools","برنامه‌ها و ابزارها"], ["arena","vpn","plugins"]],
+  [["Apps and tools","برنامه‌ها و ابزارها"], ["arena","vpn","studio","plugins"]],
   [["In work","در حال کار"], ["panel","model","script"]]
 ];
 const path = groups.map(([, ids]) => ids.map(id => products.find(p => p.id === id)));
@@ -35,16 +35,21 @@ put("", page({id:"home",title:"ARX OS and its tools",text:"Explore the ARX deskt
 <p>${two(["Man and Code ship with the desktop. AI and Agent run separately while we work on adding them.","میزکار با Man و Code عرضه می‌شود. تا تکمیل اتصال، AI و Agent جدا اجرا می‌شوند."])}</p>
 <canvas id="fort" aria-hidden="true"></canvas></section>
 <nav aria-label="ARX">${path.map((items,i)=>`<section><h2>${two(groups[i][0])}</h2>${items.map(p=>`<a data-product="${p.id}" href="/${p.id}"><b dir="ltr">${p.name}</b>${two(integration[p.id] || (i===3 ? p.line : p.state))}</a>`).join("")}</section>`).join("")}</nav></main>`}));
+const hasReleases = p => !!p.repo && p.releases !== false;
 const release = p => `<div data-repo="${p.repo}" role="status">${two(["Checking GitHub Releases…","در حال بررسی نسخه‌های گیت‌هاب…"])}</div>`;
 const fragment = name => readFileSync(`public/identity/${name}.html`, "utf8");
 put("about",page({id:"about",host:"arx-family.vercel.app/about",title:"About ARX",text:"The ARX desktop and its tools.",body:fragment("about")}));
-put("updates",page({id:"updates",host:"arx-family.vercel.app/updates",title:"ARX releases",text:"Latest public downloads from GitHub.",body:fragment("updates").replace("{{releases}}",ordered.filter(p=>p.repo).map(p=>`<section><h2 dir="ltr">${p.name}</h2>${release(p)}</section>`).join(""))}));
+put("updates",page({id:"updates",host:"arx-family.vercel.app/updates",title:"ARX releases",text:"Latest public downloads from GitHub.",body:fragment("updates").replace("{{releases}}",ordered.filter(hasReleases).map(p=>`<section><h2 dir="ltr">${p.name}</h2>${release(p)}</section>`).join(""))}));
 
 ordered.forEach((p, i) => {
   const next = ordered[(i + 1) % ordered.length], prev = ordered.at(i - 1);
-  const say = p.repo ? `${release(p)}<a class="quiet" href="https://github.com/maddixmhn/${p.repo}">${two(["Get the code", "دریافت کد"])}</a>` : "";
+  const say = [
+    p.live ? `<a class="go" href="${esc(p.live)}">${two(["Explore the live gallery", "دیدن گالری آنلاین"])}</a>` : "",
+    hasReleases(p) ? release(p) : "",
+    p.repo ? `<a class="quiet" href="https://github.com/maddixmhn/${p.repo}">${two(["Get the code", "دریافت کد"])}</a>` : ""
+  ].join("");
   put(p.id, page({ id: p.id, host: `arx-family.vercel.app/${p.id}`, title: `${p.name}: ${p.line[0]}`, text: p.about[0], body: `<main class="one" data-i="${i}"><canvas id="fort" aria-hidden="true"></canvas>
-<section class="top"><p class="state">${two(p.state)}${p.repo ? '<span id="changed"></span>' : ""}</p><h1 dir="ltr">${p.name}</h1><p class="line">${two(p.line)}</p><p class="about">${two(p.about)}</p>${say && `<div class="do">${say}</div>`}</section>
+<section class="top"><p class="state">${two(p.state)}${hasReleases(p) ? '<span id="changed"></span>' : ""}</p><h1 dir="ltr">${p.name}</h1><p class="line">${two(p.line)}</p><p class="about">${two(p.about)}</p>${say && `<div class="do">${say}</div>`}</section>
 ${p.img ? `<img class="shot" src="/img/${p.img[0]}" width="${p.img[1]}" height="${p.img[2]}" alt="${p.name}" loading="lazy">` : ""}
 <dl>${p.facts.map(([a, b, c, d]) => `<div><dt>${two([a, c])}</dt><dd>${two([b, d])}</dd></div>`).join("")}</dl>
 <nav class="walk" aria-label="ARX"><a href="/${prev.id}" rel="prev"><span dir="ltr">${prev.name}</span></a><a href="/${next.id}" rel="next"><span dir="ltr">${next.name}</span></a></nav></main>` }));
