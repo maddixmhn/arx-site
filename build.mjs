@@ -49,7 +49,7 @@ put("updates",page({id:"updates",host:"arx-family.vercel.app/updates",title:"ARX
 ordered.forEach((p, i) => {
   const next = ordered[(i + 1) % ordered.length], prev = ordered.at(i - 1);
   const say = [
-    p.live ? `<a class="go" href="${esc(p.live)}">${two(["Explore the live gallery", "دیدن گالری آنلاین"])}</a>` : "",
+    p.live ? `<a class="go" href="${esc(p.live)}">${two(p.open || ["Explore the live gallery", "دیدن گالری آنلاین"])}</a>` : "",
     hasReleases(p) ? release(p) : "",
     p.repo ? `<a class="quiet" href="https://github.com/maddixmhn/${p.repo}">${two(["Get the code", "دریافت کد"])}</a>` : ""
   ].join("");
