@@ -1,7 +1,7 @@
 /* Each stop along the path lights one tower. */
 (() => {
   "use strict";
-  const root = document.documentElement, home = document.body.dataset.page === "home", calm = matchMedia("(prefers-reduced-motion:reduce)").matches, c = document.getElementById("fort"), TAU = Math.PI * 2;
+  const root = document.documentElement, home = document.body.dataset.page === "arx", calm = matchMedia("(prefers-reduced-motion:reduce)").matches, c = document.getElementById("fort"), TAU = Math.PI * 2;
   document.getElementById("lang").onclick = () => { const fa = root.lang !== "fa"; root.lang = fa ? "fa" : "en"; root.dir = fa ? "rtl" : "ltr"; try { localStorage.lang = root.lang; } catch { /* not kept */ } };
   const count = Number(document.body.dataset.count);
   if (!c) return; const g = c.getContext("2d"); let W = 0, D = 1, hover = -1, t = 0; const size = () => { D = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; c.width = c.height = W * D; }; addEventListener("resize", size); size();
