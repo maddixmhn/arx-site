@@ -66,3 +66,11 @@ test('ARX Studio is a live bilingual starter gallery, not a release channel',()=
   assert.doesNotMatch(read('dist/updates/index.html','utf8'),/arx-studio|ARX Studio/);
   assert.match(read('dist/sitemap.xml','utf8'),/<loc>https:\/\/arx-family\.vercel\.app\/studio<\/loc>/);
 });
+
+test('two sides and one board: ARX dark, ARXPROMAN white, every product on it',()=>{
+  const home=read('dist/index.html','utf8'), board=read('dist/products/index.html','utf8'), white=read('dist/proman/index.html','utf8');
+  assert.match(home,/class="dark" href="\/arx"/); assert.match(home,/class="light" href="\/proman"/);
+  for(const p of products) for(const page of [home,board]) assert.ok(page.includes(`data-product="${p.id}" href="/${p.id}"`),p.id);
+  for(const page of [home,board,white,read('dist/arx/index.html','utf8')]) for(const to of ['/arx','/proman','/products']) assert.ok(page.includes(`href="${to}"`),to);
+  assert.doesNotMatch(home+white,/Powered by Maddix|maddixmhn\.vercel\.app/);
+});
