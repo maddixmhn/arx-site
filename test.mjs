@@ -24,7 +24,7 @@ test('release lookup distinguishes no release from outages',async()=>{
 });
 test('family path, release sources and bilingual identity',()=>{
   const html=id=>read('dist/'+id+'/index.html','utf8'), home=html('');
-  assert.deepEqual([...home.matchAll(/data-product="([^"]+)"/g)].map(m=>m[1]),['os','man','ai','code','agent','arena','vpn','studio','plugins','panel','model','script']);
+  assert.deepEqual([...home.matchAll(/data-product="([^"]+)"/g)].map(m=>m[1]),['os','man','ai','code','agent','vpn','arena','studio','plugins','bot','panel','model','script']);
   for(const p of products){
     const body=html(p.id);
     assert.ok(body.includes('lang="fa"') && !body.includes('curl -'));
@@ -44,7 +44,7 @@ test('identity files and every public download source reach the build',()=>{
   assert.ok(!updates.includes('{{releases}}'));
 });
 test('all family pages link to the next stop and back in both directions',()=>{
-  const ids=['os','man','ai','code','agent','arena','vpn','studio','plugins','panel','model','script'];
+  const ids=['os','man','ai','code','agent','vpn','arena','studio','plugins','bot','panel','model','script'];
   ids.forEach((id,i)=>{
     const html=read('dist/'+id+'/index.html','utf8');
     assert.ok(html.includes('href="/'+ids.at(i-1)+'" rel="prev"'));
@@ -64,7 +64,7 @@ test('ARX Studio is a live bilingual starter gallery, not a release channel',()=
   assert.match(page,/not a production backend/);
   assert.doesNotMatch(page,/data-repo=|id="changed"|Checking GitHub Releases/);
   assert.doesNotMatch(read('dist/updates/index.html','utf8'),/arx-studio|ARX Studio/);
-  assert.match(read('dist/sitemap.xml','utf8'),/<loc>https:\/\/arx-family\.vercel\.app\/studio<\/loc>/);
+  assert.match(read('dist/sitemap.xml','utf8'),/<loc>https:\/\/arxproman\.com\/studio<\/loc>/);
 });
 
 test('two sides and one board: ARX dark, ARXPROMAN white, every product on it',()=>{

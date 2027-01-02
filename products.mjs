@@ -32,7 +32,11 @@ export const products = [
     line: ["Free internet, one button.", "اینترنت آزاد، با یک دکمه."],
     about: ["A public app for Android, Windows, Mac and Linux, based on ZedSecure. Add your own server or choose a free public one.", "برنامه‌ای عمومی برای اندروید، ویندوز، مک و لینوکس بر پایهٔ ZedSecure. سرور خودتان را اضافه کنید یا یک سرور عمومی رایگان بردارید."],
     facts: [["Your own server", "For private things, use a server you trust.", "سرور خودتان", "برای کارهای خصوصی از سروری استفاده کنید که به آن اعتماد دارید."], ["Open source", "Read it, change it, build it.", "متن‌باز", "بخوانید، تغییر بدهید، بسازید."]] },
-  { id: "studio", name: "ARX Studio", repo: "arx-studio", live: "https://arx-studio-maddix.vercel.app", releases: false, state: ["Public starter gallery", "گالری عمومی قالب‌ها"],
+  { id: "bot", name: "ARX Bot", repo: "arx-bot", releases: false, state: ["Being built", "در حال ساخت"],
+    line: ["A team of bots in one chat app.", "یک تیم بات در یک برنامهٔ گفتگو."],
+    about: ["Every bot is a contact with its own task, model, memory and rights, on your own computer. There is no app to download yet; the open catalog of projects it will build on is ready.", "هر بات یک مخاطب است با کار، مدل، حافظه و اختیار خودش، روی رایانهٔ خودتان. هنوز برنامه‌ای برای دریافت نیست؛ فهرست باز پروژه‌هایی که بر پایهٔ آن‌ها ساخته می‌شود آماده است."],
+    facts: [["Asks first", "Nothing is sent, bought or deleted without your yes.", "اول می‌پرسد", "بدون بلهٔ شما چیزی فرستاده، خریده یا حذف نمی‌شود."]] },
+  { id: "studio", name: "ARX Studio", repo: "arx-studio", live: "https://arx-studio-maddix.vercel.app", releases: false, img: ["studio.webp", 1440, 900], state: ["Public starter gallery", "گالری عمومی قالب‌ها"],
     line: ["25 distinct website frontends, ready to explore.", "۲۵ فرانت‌اند متفاوت برای بررسی و توسعه."],
     about: ["A public collection of 25 commercial website starters with category-specific designs, original SVG illustrations and interactive examples. The gallery runs in the browser; the starter code includes an optional local SQLite catalog and commerce demo, not a production backend.", "مجموعهٔ عمومی ۲۵ قالب آغازین وب‌سایت تجاری با طراحی ویژهٔ هر حوزه، تصاویر SVG اختصاصی و نمونه‌های تعاملی. گالری در مرورگر اجرا می‌شود؛ کد قالب‌ها شامل فهرست محلی اختیاری SQLite و نمونهٔ نمایشی فروشگاه است، نه بک‌اند آمادهٔ محیط عملیاتی."],
     facts: [["25 distinct starters", "Explore different category-specific frontends and original SVG visual assets.", "۲۵ قالب آغازین متفاوت", "فرانت‌اند ویژهٔ هر حوزه و تصاویر برداری اختصاصی را بررسی کنید."], ["English and Persian", "Switch between English and Persian with RTL support, and light or dark appearance.", "انگلیسی و فارسی", "بین انگلیسی و فارسی با پشتیبانی راست‌به‌چپ و حالت روشن یا تیره جابه‌جا شوید."], ["Local examples", "SQLite serves a local catalog; commerce interactions are demos. Production checkout, payments and backend integration are not included.", "نمونه‌های محلی", "SQLite فهرست محلی را ارائه می‌کند؛ تعاملات فروشگاه نمایشی هستند. تسویه، پرداخت و یکپارچه‌سازی بک‌اند عملیاتی در این نمونه‌ها وجود ندارد."]] },
@@ -42,3 +46,11 @@ export const products = [
   tool("script","ARX Script",null,["Task descriptions","تعریف کارها"],["A proposal for describing tasks and their permissions.","طرح زبانی برای تعریف کارها و مجوزهایشان."])
 ];
 export const credits = [["ARX Code", "OpenCode", "MIT", "https://github.com/anomalyco/opencode"], ["ARX AI", "T3 Code", "MIT", "https://github.com/pingdotgg/t3code"], ["ARX OS", "Debian and live-build", "DFSG free licences", "https://www.debian.org"], ["ARX Model", "Gemma 4 by Google", "Apache 2.0", "https://ai.google.dev/gemma"], ["Type", "Inter, Vazirmatn", "OFL 1.1", "https://openfontlicense.org"]];
+
+/* Open projects outside the family: [name, address, picture, English, Persian] */
+export const more = [
+  ["FaranLMS", "https://faranlms.vercel.app", "faranlms.webp", "A university run by software agents.", "دانشگاهی که ایجنت‌ها اداره‌اش می‌کنند."],
+  ["X-RAY", "https://x-ray-eval.vercel.app", "xray.webp", "It measures how well a running system holds up.", "می‌سنجد یک سیستم در حال کار چقدر دوام می‌آورد."],
+  ["Balerion", "https://dashyar.vercel.app", "balerion.webp", "A site template for product teams.", "قالب سایت برای تیم‌های محصول."],
+  ["Dreamfyre", "https://vermitor.vercel.app", "dreamfyre.webp", "A portfolio template that opens like a film.", "قالب نمونه‌کار که مثل فیلم باز می‌شود."]
+];
